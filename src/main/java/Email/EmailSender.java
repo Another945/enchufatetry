@@ -16,14 +16,14 @@ public class EmailSender {
 
         Session session = Session.getInstance(props, new javax.mail.Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication("rodrigopro17371@hotmail.com", "123");
+                return new PasswordAuthentication("juandicc-1@hotmail.com", "123");
             }
         });
 
         try {
             Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress("rodrigopro17371@hotmail.com"));
-            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse("rodrigopro17371@hotmail.com"));
+            message.setFrom(new InternetAddress("juandicc-1@hotmail.com"));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse("juandicc-1@hotmail.com"));
             message.setSubject("Asunto del correo");
             message.setText("Hola, este es un correo de prueba.");
 

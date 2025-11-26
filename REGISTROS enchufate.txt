@@ -1,4 +1,4 @@
-USE enchufate4;
+USE enchufate;
 
 -- Insertar en la tabla Locales
 INSERT INTO Locales (Nombre, Direccion, Telefono) VALUES 
@@ -119,17 +119,23 @@ INSERT INTO DetalleCompra (CodCompra, CodProducto, TipoPago, Cantidad) VALUES
 (10, 19, 'Tarjeta', 1),
 (10, 20, 'Tarjeta', 2);
 
+-- Insertar datos de nivel de cubiculo
+INSERT INTO NivelCubiculo (CodNivel, Nombre, Precio) VALUES
+(1, 'General', '20.00'),
+(2, 'VIP', '35.00'),
+(3, 'Ultra VIP', '50.00');
+
 -- Insertar datos en la tabla Cubiculo asociados a locales
-INSERT INTO Cubiculo (CodLocal, Nivel, Estado_Cubiculo, estado) VALUES
-(1, 'General', 'Disponible', 'activo'),
-(1, 'VIP', 'Disponible', 'activo'),
-(1, 'Ultra VIP', 'Disponible', 'activo'),
-(2, 'General', 'Disponible', 'activo'),
-(2, 'VIP', 'Disponible', 'activo'),
-(2, 'Ultra VIP', 'Disponible', 'activo'),
-(3, 'General', 'Disponible', 'activo'),
-(3, 'VIP', 'Disponible', 'activo'),
-(3, 'Ultra VIP', 'Disponible', 'activo');
+INSERT INTO Cubiculo (CodLocal, CodNivel, Estado_Cubiculo, estado) VALUES
+(1, 1, 'Disponible', 'activo'),
+(1, 2, 'Disponible', 'activo'),
+(1, 3, 'Disponible', 'activo'),
+(2, 1, 'Disponible', 'activo'),
+(2, 2, 'Disponible', 'activo'),
+(2, 3, 'Disponible', 'activo'),
+(3, 1, 'Disponible', 'activo'),
+(3, 2, 'Disponible', 'activo'),
+(3, 3, 'Disponible', 'activo');
 
 -- Insertar en la tabla Ducha (suponiendo que no hay duchas existentes)
 INSERT INTO Ducha (Estado_Ducha, estado) VALUES

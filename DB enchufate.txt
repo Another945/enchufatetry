@@ -11,15 +11,34 @@ CREATE TABLE Clasificacion
 CREATE TABLE Ducha
 (
     CodDucha int PRIMARY KEY auto_increment NOT NULL,
-    Nivel int NOT NULL,
+    Estado_Ducha varchar(10) NOT NULL,
     Estado varchar(10) NOT NULL
+);
+
+CREATE TABLE NivelCubiculo
+(
+CodNivel int PRIMARY KEY auto_increment NOT NULL,
+Nombre varchar (50) NOT NULL,
+Precio decimal (10,2) NOT NULL
+);
+
+CREATE TABLE Locales
+(
+    CodLocal int PRIMARY KEY auto_increment NOT NULL,
+    Direccion varchar(100) NOT NULL,
+    Nombre varchar(60) NOT NULL,
+    Telefono int NOT NULL
 );
 
 CREATE TABLE Cubiculo
 (
     CodCubiculo int PRIMARY KEY auto_increment NOT NULL,
-    Nivel int NOT NULL,
-    Estado varchar(10) NOT NULL
+    CodLocal int NOT NULL,
+    CodNivel int NOT NULL,
+    Estado_Cubiculo varchar(20) NOT NULL,
+    Estado varchar(10) NOT NULL,
+    FOREIGN KEY (CodLocal) REFERENCES Locales(CodLocal),
+    FOREIGN KEY (CodNivel) REFERENCES NivelCubiculo(CodNivel)
 );
 
 CREATE TABLE Cliente
@@ -33,14 +52,6 @@ CREATE TABLE Cliente
     Usuario VARCHAR(20) NOT NULL,
     Correo VARCHAR(100) NOT NULL,
     Contraseña VARCHAR(100) NOT NULL
-);
-
-CREATE TABLE Locales
-(
-    CodLocal int PRIMARY KEY auto_increment NOT NULL,
-    Direccion varchar(100) NOT NULL,
-    Nombre varchar(60) NOT NULL,
-    Telefono int NOT NULL
 );
 
 CREATE TABLE Area
@@ -202,3 +213,4 @@ CREATE TABLE Carrito
     FOREIGN KEY (CodCliente) REFERENCES Cliente(CodCliente),
     FOREIGN KEY (CodProducto) REFERENCES Producto(CodProducto)
 );
+
